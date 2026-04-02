@@ -271,7 +271,7 @@
     <!-- ===== COMPLETE JAVASCRIPT CODE ===== -->
     <script>
         // ✅ YOUR GOOGLE APPS SCRIPT URL
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXAvzw4zV45FaQ0dbW1KjfQlE2URDytxPOvCsT4Ki5pgPRJY3qYQvs_qbZt9TQ54W7/exec';
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw4-aJtG66oY4cNclh80Dx1SoHBXQAkp579K96dypVXfi2EHWpEEmfbnzz1V0eHSsFr/exec';
 
         // ===== HERO BACKGROUND SLIDER =====
         let heroSlideIndex = 1;
@@ -361,7 +361,7 @@
             errorMsg.style.display = 'none';
             
             // Check if URL is still placeholder
-            if(SCRIPT_URL === 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE' || SCRIPT_URL === '') {
+            if(SCRIPT_URL === 'https://script.google.com/macros/s/AKfycbw4-aJtG66oY4cNclh80Dx1SoHBXQAkp579K96dypVXfi2EHWpEEmfbnzz1V0eHSsFr/exec' || SCRIPT_URL === '') {
                 errorMsg.style.display = 'block';
                 errorMsg.innerHTML = '<i class="fas fa-exclamation-triangle" style="font-size: 40px; margin-bottom: 10px; display: block;"></i><strong>Setup Required!</strong><br>Please add your Google Apps Script URL.';
                 return;
