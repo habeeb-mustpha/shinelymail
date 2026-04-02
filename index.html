@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHINELY | Professional Cleaning Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --primary-blue: #0066cc; --primary-green: #28a745; --dark-text: #333333; --light-bg: #f9fbfd; --white: #ffffff; --border-radius: 8px; --transition: all 0.3s ease; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; line-height: 1.6; color: var(--dark-text); background: var(--white); overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { max-width: 100%; height: auto; }
+        .page-section { display: none; animation: fadeIn 0.5s ease; }
+        .page-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        header { background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; padding: 15px 0; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        .logo { font-size: 24px; font-weight: 700; color: var(--primary-blue); display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .logo i { color: var(--primary-green); }
+        .nav-menu { display: flex; gap: 30px; }
+        .nav-menu a { font-weight: 600; font-size: 15px; color: var(--dark-text); cursor: pointer; }
+        .nav-menu a:hover { color: var(--primary-blue); }
+        .cta-btn-nav { background: var(--primary-blue); color: var(--white) !important; padding: 10px 20px; border-radius: 50px; }
+        .cta-btn-nav:hover { background: var(--primary-green); }
+        .hero { position: relative; color: var(--white); padding: 160px 20px; text-align: center; overflow: hidden; min-height: 700px; display: flex; align-items: center; justify-content: center; }
+        .hero-bg-slider { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+        .hero-bg-slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; opacity: 0; transition: opacity 2s ease-in-out, transform 8s ease; transform: scale(1); }
+        .hero-bg-slide.active { opacity: 1; transform: scale(1.05); }
+        .hero-bg-slide::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(0, 102, 204, 0.5) 0%, rgba(40, 167, 69, 0.5) 50%, rgba(0, 102, 204, 0.4) 100%); mix-blend-mode: multiply; }
+        .hero-bg-slide::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(45deg, rgba(255, 105, 180, 0.15), rgba(0, 191, 255, 0.15), rgba(50, 205, 50, 0.15)); mix-blend-mode: screen; pointer-events: none; }
+        .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 150px; background: linear-gradient(to bottom, transparent, var(--white)); z-index: 1; }
+        .hero-content { position: relative; z-index: 2; max-width: 1000px; margin: 0 auto; }
+        .hero h1 { font-size: 4rem; margin-bottom: 25px; line-height: 1.1; text-shadow: 3px 3px 6px rgba(0,0,0,0.4), 0 0 30px rgba(0,0,0,0.3); animation: slideUp 0.8s ease; font-weight: 700; letter-spacing: -1px; }
+        .hero p { font-size: 1.3rem; margin-bottom: 50px; max-width: 750px; margin-left: auto; margin-right: auto; text-shadow: 2px 2px 4px rgba(0,0,0,0.4); animation: slideUp 0.8s ease 0.2s backwards; font-weight: 400; }
+        .hero-buttons { display: flex; gap: 25px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; animation: slideUp 0.8s ease 0.4s backwards; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .btn { padding: 18px 45px; border-radius: 50px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; cursor: pointer; border: none; display: inline-block; transition: all 0.4s ease; font-size: 15px; position: relative; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+        .btn::before { content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; border-radius: 50%; background: rgba(255,255,255,0.3); transform: translate(-50%, -50%); transition: width 0.6s, height 0.6s; }
+        .btn:hover::before { width: 300px; height: 300px; }
+        .btn-primary { background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%); color: var(--primary-blue); box-shadow: 0 8px 25px rgba(0,0,0,0.3), 0 0 0 3px rgba(255,255,255,0.3); border: 3px solid transparent; }
+        .btn-primary:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 40px rgba(0,0,0,0.4), 0 0 0 3px rgba(255,255,255,0.5); color: var(--primary-green); }
+        .btn-secondary { background: rgba(255,255,255,0.15); border: 3px solid var(--white); color: var(--white); backdrop-filter: blur(10px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+        .btn-secondary:hover { background: var(--white); color: var(--primary-blue); transform: translateY(-5px) scale(1.05); box-shadow: 0 15px 40px rgba(0,0,0,0.4); }
+        .hero-slider-dots { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; z-index: 3; }
+        .hero-dot { width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,0.6); cursor: pointer; transition: all 0.3s ease; border: 2px solid rgba(255,255,255,0.8); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+        .hero-dot.active { background: var(--white); transform: scale(1.4); border-color: var(--primary-blue); box-shadow: 0 0 15px rgba(255,255,255,0.8); }
+        .hero-dot:hover { background: var(--white); transform: scale(1.2); }
+        section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 2.5rem; color: var(--primary-blue); margin-bottom: 15px; }
+        .section-title p { color: #666; max-width: 600px; margin: 0 auto; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .service-card { background: var(--white); border-radius: var(--border-radius); overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: var(--transition); border: 1px solid #eee; }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+        .service-image { height: 200px; background: linear-gradient(135deg, var(--primary-blue), var(--primary-green)); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .service-image i { font-size: 80px; color: rgba(255,255,255,0.3); }
+        .service-tag { position: absolute; top: 15px; left: 15px; padding: 5px 15px; background: var(--primary-green); color: white; border-radius: 20px; font-size: 12px; font-weight: 600; z-index: 2; text-transform: uppercase; }
+        .service-content { padding: 25px; }
+        .service-icon { font-size: 35px; color: var(--primary-blue); margin-bottom: 15px; }
+        .service-content h3 { margin-bottom: 12px; color: var(--dark-text); font-size: 1.3rem; }
+        .service-content p { color: #666; font-size: 0.95rem; line-height: 1.6; }
+        .about-section { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); position: relative; overflow: hidden; }
+        .about-container { display: flex; flex-wrap: wrap; gap: 60px; align-items: center; position: relative; z-index: 1; }
+        .about-image { flex: 1; min-width: 300px; position: relative; }
+        .about-image-placeholder { width: 100%; height: 400px; background: linear-gradient(135deg, var(--primary-blue), var(--primary-green)); border-radius: var(--border-radius); display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .about-image-placeholder i { font-size: 120px; color: rgba(255,255,255,0.3); }
+        .about-content { flex: 1; min-width: 300px; }
+        .about-content h3 { color: var(--primary-green); margin-bottom: 10px; text-transform: uppercase; font-size: 14px; letter-spacing: 2px; font-weight: 600; }
+        .about-content h2 { font-size: 2.5rem; margin-bottom: 20px; line-height: 1.2; color: var(--primary-blue); }
+        .about-content p { margin-bottom: 20px; color: #555; }
+        .check-list li { margin-bottom: 12px; display: flex; align-items: center; gap: 12px; font-weight: 500; }
+        .check-list i { color: var(--primary-green); font-size: 18px; }
+        .contact-section { background: linear-gradient(135deg, rgba(0,102,204,0.05) 0%, rgba(40,167,69,0.05) 100%); position: relative; }
+        .slider-container { max-width: 1200px; margin: 0 auto 60px; padding: 0 20px; }
+        .slider-wrapper { position: relative; border-radius: var(--border-radius); overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.15); height: 400px; }
+        .slider { position: relative; height: 100%; width: 100%; }
+        .slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1s ease-in-out; display: flex; }
+        .slide.active { opacity: 1; }
+        .slide-image { flex: 1; height: 100%; object-fit: cover; }
+        .slide-content { flex: 1; background: linear-gradient(135deg, var(--primary-blue), var(--primary-green)); color: white; padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+        .slide-content h3 { font-size: 2rem; margin-bottom: 15px; }
+        .slide-content p { font-size: 1.1rem; opacity: 0.9; line-height: 1.6; }
+        .slider-controls { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 10; }
+        .slider-dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,0.5); cursor: pointer; transition: var(--transition); }
+        .slider-dot.active { background: white; width: 30px; border-radius: 6px; }
+        .slider-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.9); color: var(--primary-blue); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 20px; transition: var(--transition); z-index: 10; border: none; }
+        .slider-arrow:hover { background: white; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .slider-arrow.prev { left: 20px; }
+        .slider-arrow.next { right: 20px; }
+        .form-container { max-width: 700px; margin: 0 auto; background: var(--white); padding: 40px; border-radius: var(--border-radius); box-shadow: 0 10px 40px rgba(0,0,0,0.1); position: relative; z-index: 1; }
+        .quote-header { text-align: center; margin-bottom: 30px; }
+        .quote-header h2 { color: var(--primary-blue); margin-bottom: 10px; }
+        .back-link { display: inline-flex; align-items: center; gap: 8px; color: #666; margin-bottom: 20px; cursor: pointer; font-weight: 600; transition: var(--transition); }
+        .back-link:hover { color: var(--primary-blue); transform: translateX(-5px); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 14px; color: var(--dark-text); }
+        .form-control { width: 100%; padding: 12px 15px; border: 2px solid #e1e8ed; border-radius: 6px; font-family: inherit; font-size: 16px; transition: var(--transition); }
+        .form-control:focus { outline: none; border-color: var(--primary-blue); box-shadow: 0 0 0 4px rgba(0,102,204,0.1); }
+        .submit-btn { width: 100%; background: linear-gradient(135deg, var(--primary-blue), var(--primary-green)); color: var(--white); padding: 15px; border: none; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; transition: var(--transition); text-transform: uppercase; letter-spacing: 1px; }
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(0,102,204,0.4); }
+        .submit-btn:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+        #form-success { display: none; text-align: center; color: var(--primary-green); font-weight: 600; margin-top: 20px; padding: 20px; background: #d4edda; border-radius: 6px; border-left: 4px solid var(--primary-green); }
+        #form-error { display: none; text-align: center; color: #dc3545; font-weight: 600; margin-top: 20px; padding: 20px; background: #f8d7da; border-radius: 6px; border-left: 4px solid #dc3545; }
+        footer { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: #fff; padding: 60px 20px 20px; position: relative; }
+        footer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--primary-blue), var(--primary-green)); }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; position: relative; z-index: 1; }
+        .footer-col h4 { color: var(--primary-green); margin-bottom: 20px; font-size: 1.2rem; }
+        .footer-col ul li { margin-bottom: 10px; color: #aaa; }
+        .footer-col ul li a { cursor: pointer; transition: var(--transition); }
+        .footer-col ul li a:hover { color: var(--primary-green); padding-left: 5px; }
+        .footer-bottom { text-align: center; border-top: 1px solid #333; padding-top: 20px; color: #666; font-size: 14px; position: relative; z-index: 1; }
+        @media (max-width: 768px) { .hero { padding: 120px 20px; min-height: 600px; } .hero h1 { font-size: 2.5rem; } .hero p { font-size: 1.1rem; } .btn { padding: 15px 35px; font-size: 14px; } .hero-buttons { gap: 15px; } .nav-menu { display: none; } .mobile-menu-icon { display: block; font-size: 24px; cursor: pointer; } .services-grid { grid-template-columns: 1fr; } .about-container { flex-direction: column; } .slider-wrapper { height: auto; flex-direction: column; } .slide { flex-direction: column; } .slide-image { height: 250px; } .slide-content { padding: 25px; } .slide-content h3 { font-size: 1.5rem; } }
+        @media (min-width: 769px) { .mobile-menu-icon { display: none; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo" onclick="showPage('home')"><i class="fas fa-sparkles"></i> SHINELY</div>
+            <div class="mobile-menu-icon"><i class="fas fa-bars"></i></div>
+            <ul class="nav-menu">
+                <li><a onclick="showPage('home')">Home</a></li>
+                <li><a onclick="scrollToSection('services')">Services</a></li>
+                <li><a onclick="scrollToSection('about')">About</a></li>
+                <li><a onclick="showPage('quote')" class="cta-btn-nav">Get a Quote</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div id="home-page" class="page-section active">
+        <div class="hero">
+            <div class="hero-bg-slider">
+                <div class="hero-bg-slide active" style="background-image: url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1920');"></div>
+                <div class="hero-bg-slide" style="background-image: url('https://images.unsplash.com/photo-1527515673510-813d3d4c4f4e?w=1920');"></div>
+                <div class="hero-bg-slide" style="background-image: url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=1920');"></div>
+                <div class="hero-bg-slide" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1920');"></div>
+                <div class="hero-bg-slide" style="background-image: url('https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=1920');"></div>
+            </div>
+            <div class="hero-content">
+                <h1>Bringing Shine to<br>Every Space</h1>
+                <p>Professional domestic and industrial cleaning services tailored to your needs. Experience spotless results with SHINELY's trusted team.</p>
+                <div class="hero-buttons">
+                    <button onclick="showPage('quote')" class="btn btn-primary"><i class="fas fa-gift" style="margin-right: 8px;"></i>Get a Free Quote</button>
+                    <button onclick="scrollToSection('services')" class="btn btn-secondary"><i class="fas fa-list" style="margin-right: 8px;"></i>View Services</button>
+                </div>
+            </div>
+            <div class="hero-slider-dots">
+                <span class="hero-dot active" onclick="currentHeroSlide(1)"></span>
+                <span class="hero-dot" onclick="currentHeroSlide(2)"></span>
+                <span class="hero-dot" onclick="currentHeroSlide(3)"></span>
+                <span class="hero-dot" onclick="currentHeroSlide(4)"></span>
+                <span class="hero-dot" onclick="currentHeroSlide(5)"></span>
+            </div>
+        </div>
+
+        <section id="services">
+            <div class="section-title"><h2>Our Cleaning Services</h2><p>Comprehensive solutions for homes and businesses.</p></div>
+            <div class="services-grid">
+                <div class="service-card"><div class="service-image"><span class="service-tag">Domestic</span><i class="fas fa-home"></i></div><div class="service-content"><div class="service-icon"><i class="fas fa-home"></i></div><h3>General Home Cleaning</h3><p>Regular maintenance cleaning for busy households.</p></div></div>
+                <div class="service-card"><div class="service-image"><span class="service-tag">Domestic</span><i class="fas fa-key"></i></div><div class="service-content"><div class="service-icon"><i class="fas fa-key"></i></div><h3>Airbnb Cleaning</h3><p>Turnover cleaning services for short-term rentals.</p></div></div>
+                <div class="service-card"><div class="service-image"><span class="service-tag">Domestic</span><i class="fas fa-box-open"></i></div><div class="service-content"><div class="service-icon"><i class="fas fa-box-open"></i></div><h3>Moving House Cleaning</h3><p>End-of-lease and bond cleaning specialists.</p></div></div>
+                <div class="service-card"><div class="service-image"><span class="service-tag">Industrial</span><i class="fas fa-building"></i></div><div class="service-content"><div class="service-icon"><i class="fas fa-building"></i></div><h3>Office Cleaning</h3><p>Keep your workspace pristine and productive.</p></div></div>
+                <div class="service-card"><div class="service-image"><span class="service-tag">Industrial</span><i class="fas fa-warehouse"></i></div><div class="service-content"><div class="service-icon"><i class="fas fa-warehouse"></i></div><h3>Warehouse Cleaning</h3><p>High-reach dusting and floor scrubbing.</p></div></div>
+                <div class="service-card"><div class="service-image"><span class="service-tag">Industrial</span><i class="fas fa-pump-soap"></i></div><div class="service-content"><div class="service-icon"><i class="fas fa-pump-soap"></i></div><h3>Deep Cleaning</h3><p>Intensive cleaning for post-construction.</p></div></div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="about-container">
+                <div class="about-image"><div class="about-image-placeholder"><i class="fas fa-users"></i></div></div>
+                <div class="about-content">
+                    <h3>Who We Are</h3>
+                    <h2>Dedicated to Cleanliness & Hygiene</h2>
+                    <p>Founded with a simple mission: to provide exceptional cleaning services that exceed expectations.</p>
+                    <ul class="check-list">
+                        <li><i class="fas fa-check-circle"></i> Fully Insured & Bonded Team</li>
+                        <li><i class="fas fa-check-circle"></i> Eco-Friendly Cleaning Products</li>
+                        <li><i class="fas fa-check-circle"></i> 100% Satisfaction Guarantee</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <div class="section-title"><h2>General Inquiry</h2><p>Have a question? Send us a message.</p></div>
+            <div class="form-container">
+                <form id="contactForm">
+                    <div class="form-group"><label>Full Name</label><input type="text" class="form-control" placeholder="John Doe" required></div>
+                    <div class="form-group"><label>Email Address</label><input type="email" class="form-control" placeholder="john@example.com" required></div>
+                    <div class="form-group"><label>Message</label><textarea class="form-control" rows="4" placeholder="How can we help you?"></textarea></div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                    <div id="contact-success" style="display:none; text-align:center; color:var(--primary-green); margin-top:15px; font-weight:600; padding:15px; background:#d4edda; border-radius:6px;"><i class="fas fa-check-circle"></i> Message Sent Successfully!</div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <div id="quote-page" class="page-section">
+        <section class="contact-section" style="padding-top: 60px; min-height: 80vh;">
+            <div class="slider-container">
+                <div class="section-title"><h2>See Our Work</h2><p>Transforming spaces into pristine environments</p></div>
+                <div class="slider-wrapper">
+                    <div class="slider">
+                        <div class="slide active"><img src="pexel_bathroom.jfif" alt="Cleaning" class="slide-image"><div class="slide-content"><h3>Bathroom Deep Clean</h3><p>From grimy to gleaming.</p></div></div>
+                        <div class="slide"><img src="pexel_lounge.jpg" alt="Cleaning" class="slide-image"><div class="slide-content"><h3>Living Room Refresh</h3><p>Complete living area cleaning.</p></div></div>
+                        <div class="slide"><img src="pexel_kitchen.jfif" alt="Cleaning" class="slide-image"><div class="slide-content"><h3>Kitchen Sanitization</h3><p>Deep cleaning of appliances.</p></div></div>
+                        <div class="slide"><img src="pexel_office.jpg" alt="Cleaning" class="slide-image"><div class="slide-content"><h3>Office Transformation</h3><p>Professional office cleaning.</p></div></div>
+                    </div>
+                    <button class="slider-arrow prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+                    <button class="slider-arrow next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+                    <div class="slider-controls">
+                        <span class="slider-dot active" onclick="currentSlide(1)"></span>
+                        <span class="slider-dot" onclick="currentSlide(2)"></span>
+                        <span class="slider-dot" onclick="currentSlide(3)"></span>
+                        <span class="slider-dot" onclick="currentSlide(4)"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-container" style="max-width: 700px;">
+                <div class="quote-header">
+                    <div class="back-link" onclick="showPage('home')"><i class="fas fa-arrow-left"></i> Back to Home</div>
+                    <h2>Get Your Free Quote</h2>
+                    <p>Fill out the details below. Data will be saved to Google Sheets and email sent to admin.</p>
+                </div>
+                
+                <form id="quoteForm">
+                    <div class="form-group"><label>Full Name *</label><input type="text" id="fullName" name="fullName" class="form-control" placeholder="John Doe" required></div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group"><label>Email Address *</label><input type="email" id="email" name="email" class="form-control" placeholder="john@example.com" required></div>
+                        <div class="form-group"><label>Phone Number *</label><input type="tel" id="phone" name="phone" class="form-control" placeholder="(555) 123-4567" required></div>
+                    </div>
+                    <div class="form-group"><label>Property Address *</label><input type="text" id="address" name="address" class="form-control" placeholder="123 Clean Street, City, State, Zip Code" required></div>
+                    <div class="form-group"><label>Type of Cleaning Required *</label><select id="serviceType" name="serviceType" class="form-control" required>
+                        <option value="" disabled selected>Select a service...</option>
+                        <option value="General Home Cleaning">General Home Cleaning</option>
+                        <option value="Deep Home Cleaning">Deep Home Cleaning</option>
+                        <option value="Move-In/Move-Out Cleaning">Move-In/Move-Out Cleaning</option>
+                        <option value="Airbnb/Short-Term Rental">Airbnb/Short-Term Rental</option>
+                        <option value="Office Cleaning">Office Cleaning</option>
+                        <option value="Warehouse/Industrial">Warehouse/Industrial</option>
+                    </select></div>
+                    <div class="form-group"><label>Property Size (Optional)</label><select id="propertySize" name="propertySize" class="form-control">
+                        <option value="" disabled selected>Select approximate size...</option>
+                        <option value="Studio / 1 Bedroom">Studio / 1 Bedroom</option>
+                        <option value="2-3 Bedrooms">2-3 Bedrooms</option>
+                        <option value="4-5 Bedrooms">4-5 Bedrooms</option>
+                        <option value="6+ Bedrooms / Large Home">6+ Bedrooms / Large Home</option>
+                    </select></div>
+                    <div class="form-group"><label>Additional Details</label><textarea id="message" name="message" class="form-control" rows="4" placeholder="Tell us more about your property..."></textarea></div>
+                    <button type="submit" class="submit-btn" id="quoteSubmitBtn"><i class="fas fa-paper-plane" style="margin-right: 8px;"></i>Submit to Excel Sheet</button>
+                    <div id="form-success"><i class="fas fa-check-circle" style="font-size: 40px; margin-bottom: 10px; display: block;"></i><strong>Success!</strong><br>Your quote request has been saved. Admin has been notified. We will contact you within 24 hours.</div>
+                    <div id="form-error"><i class="fas fa-exclamation-circle" style="font-size: 40px; margin-bottom: 10px; display: block;"></i><strong>Oops!</strong><br>Something went wrong. Please check console (F12) for details.</div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col"><h4><i class="fas fa-sparkles"></i> SHINELY</h4><p>Bringing shine to every space with professional cleaning services.</p></div>
+            <div class="footer-col"><h4>Quick Links</h4><ul><li><a onclick="showPage('home')">Home</a></li><li><a onclick="scrollToSection('services')">Services</a></li><li><a onclick="showPage('quote')">Get a Quote</a></li></ul></div>
+            <div class="footer-col"><h4>Contact Info</h4><ul><li><i class="fas fa-envelope" style="margin-right: 10px; color: var(--primary-green);"></i> info@shinely.com</li><li><i class="fas fa-phone" style="margin-right: 10px; color: var(--primary-green);"></i> (555) 123-4567</li></ul></div>
+        </div>
+        <div class="footer-bottom">&copy; 2023 SHINELY Cleaning Services. All Rights Reserved.</div>
+    </footer>
+
+    <!-- ===== COMPLETE JAVASCRIPT CODE ===== -->
+    <script>
+        // ✅ YOUR GOOGLE APPS SCRIPT URL
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxXAvzw4zV45FaQ0dbW1KjfQlE2URDytxPOvCsT4Ki5pgPRJY3qYQvs_qbZt9TQ54W7/exec';
+
+        // ===== HERO BACKGROUND SLIDER =====
+        let heroSlideIndex = 1;
+        let heroSlideInterval;
+        function showHeroSlide(n) {
+            let slides = document.getElementsByClassName("hero-bg-slide");
+            let dots = document.getElementsByClassName("hero-dot");
+            if (n > slides.length) { heroSlideIndex = 1 }
+            if (n < 1) { heroSlideIndex = slides.length }
+            for (let i = 0; i < slides.length; i++) { slides[i].classList.remove("active"); }
+            for (let i = 0; i < dots.length; i++) { dots[i].classList.remove("active"); }
+            slides[heroSlideIndex - 1].classList.add("active");
+            dots[heroSlideIndex - 1].classList.add("active");
+        }
+        function currentHeroSlide(n) {
+            clearInterval(heroSlideInterval);
+            showHeroSlide(heroSlideIndex = n);
+            autoHeroSlide();
+        }
+        function autoHeroSlide() {
+            heroSlideInterval = setInterval(() => {
+                heroSlideIndex++;
+                showHeroSlide(heroSlideIndex);
+            }, 6000);
+        }
+
+        // ===== INNER SLIDER =====
+        let slideIndex = 1;
+        let slideInterval;
+        function showSlide(n) {
+            let slides = document.getElementsByClassName("slide");
+            let dots = document.getElementsByClassName("slider-dot");
+            if (n > slides.length) { slideIndex = 1 }
+            if (n < 1) { slideIndex = slides.length }
+            for (let i = 0; i < slides.length; i++) { slides[i].classList.remove("active"); }
+            for (let i = 0; i < dots.length; i++) { dots[i].classList.remove("active"); }
+            slides[slideIndex - 1].classList.add("active");
+            dots[slideIndex - 1].classList.add("active");
+        }
+        function changeSlide(n) {
+            clearInterval(slideInterval);
+            showSlide(slideIndex += n);
+            autoSlide();
+        }
+        function currentSlide(n) {
+            clearInterval(slideInterval);
+            showSlide(slideIndex = n);
+            autoSlide();
+        }
+        function autoSlide() {
+            slideInterval = setInterval(() => {
+                slideIndex++;
+                showSlide(slideIndex);
+            }, 5000);
+        }
+
+        // ===== PAGE NAVIGATION =====
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => { section.classList.remove('active'); });
+            if(pageId === 'home') {
+                document.getElementById('home-page').classList.add('active');
+                window.scrollTo(0, 0);
+                autoHeroSlide();
+            } else if (pageId === 'quote') {
+                document.getElementById('quote-page').classList.add('active');
+                window.scrollTo(0, 0);
+                autoSlide();
+            }
+        }
+        function scrollToSection(sectionId) {
+            showPage('home');
+            setTimeout(() => {
+                const element = document.getElementById(sectionId);
+                if(element) { element.scrollIntoView({ behavior: 'smooth' }); }
+            }, 100);
+        }
+
+        // ===== FORM SUBMISSION TO GOOGLE SHEETS + EMAIL =====
+        document.getElementById('quoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('quoteSubmitBtn');
+            const successMsg = document.getElementById('form-success');
+            const errorMsg = document.getElementById('form-error');
+            const form = this;
+            
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+            
+            // Check if URL is still placeholder
+            if(SCRIPT_URL === 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE' || SCRIPT_URL === '') {
+                errorMsg.style.display = 'block';
+                errorMsg.innerHTML = '<i class="fas fa-exclamation-triangle" style="font-size: 40px; margin-bottom: 10px; display: block;"></i><strong>Setup Required!</strong><br>Please add your Google Apps Script URL.';
+                return;
+            }
+            
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right: 8px;"></i>Sending...';
+            
+            // Build form data
+            const formData = new FormData();
+            formData.append('fullName', document.getElementById('fullName').value);
+            formData.append('email', document.getElementById('email').value);
+            formData.append('phone', document.getElementById('phone').value);
+            formData.append('address', document.getElementById('address').value);
+            formData.append('serviceType', document.getElementById('serviceType').value);
+            formData.append('propertySize', document.getElementById('propertySize').value);
+            formData.append('message', document.getElementById('message').value);
+            
+            // Debug logging
+            console.log('===========================================');
+            console.log('📤 SENDING DATA TO GOOGLE SHEETS');
+            console.log('===========================================');
+            console.log('🔗 Script URL:', SCRIPT_URL);
+            console.log('📋 Form Data:');
+            for(let [key, value] of formData.entries()) {
+                console.log(`   ${key}: ${value}`);
+            }
+            console.log('===========================================');
+            
+            // Send to Google Apps Script (saves to Sheet + sends email)
+            fetch(SCRIPT_URL, { 
+                method: 'POST',
+                body: formData,
+                mode: 'no-cors'  // Prevents CORS errors
+            })
+            .then(response => {
+                console.log('✅ Response received!');
+                console.log('   Status:', response.status);
+                console.log('   Type:', response.type);
+                console.log('   OK:', response.ok);
+                
+                // Show success
+                successMsg.style.display = 'block';
+                form.reset();
+                btn.style.display = 'none';
+                
+                setTimeout(() => {
+                    successMsg.style.display = 'none';
+                    btn.style.display = 'block';
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-paper-plane" style="margin-right: 8px;"></i>Submit to Excel Sheet';
+                }, 5000);
+            })
+            .catch(error => {
+                console.error('❌ NETWORK ERROR:', error);
+                console.error('   Message:', error.message);
+                
+                errorMsg.style.display = 'block';
+                errorMsg.innerHTML = `
+                    <i class="fas fa-exclamation-circle" style="font-size: 40px; margin-bottom: 10px; display: block;"></i>
+                    <strong>Connection Error!</strong><br>
+                    ${error.message}<br><br>
+                    <strong>Check:</strong><br>
+                    1. Internet connection<br>
+                    2. SCRIPT_URL is correct<br>
+                    3. Apps Script deployment is active<br>
+                    4. "Who has access" = Anyone
+                `;
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane" style="margin-right: 8px;"></i>Submit to Excel Sheet';
+            });
+        });
+
+        // ===== CONTACT FORM =====
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const successMsg = document.getElementById('contact-success');
+            successMsg.style.display = 'block';
+            this.reset();
+            setTimeout(() => { successMsg.style.display = 'none'; }, 4000);
+        });
+
+        // ===== PAGE LOAD =====
+        document.addEventListener('DOMContentLoaded', function() { 
+            console.log('✅ SHINELY Website Loaded Successfully');
+            console.log('🔗 SCRIPT_URL:', SCRIPT_URL);
+            autoHeroSlide(); 
+        });
+    </script>
+</body>
+</html>
